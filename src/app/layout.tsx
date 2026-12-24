@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import StorefrontShell from "@/components/StorefrontShell";
 import { BagProvider } from "@/context/BagContext";
 
 const playfair = Playfair_Display({
@@ -32,9 +31,7 @@ export default function RootLayout({
     <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
       <body className="min-h-screen flex flex-col bg-background text-foreground font-sans">
         <BagProvider>
-          <Navbar />
-          {children}
-          <Footer />
+          <StorefrontShell>{children}</StorefrontShell>
         </BagProvider>
       </body>
     </html>

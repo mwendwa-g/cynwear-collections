@@ -9,7 +9,6 @@ const navLinks = [
   { label: "NEW ARRIVALS", href: "/#the-edit" },
   { label: "SHOES", href: "/#the-edit" },
   { label: "BAGS", href: "/#the-edit" },
-  { label: "ABOUT", href: "/#footer" },
 ];
 
 export default function Navbar() {
