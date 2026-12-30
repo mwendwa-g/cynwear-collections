@@ -1,16 +1,12 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { PRODUCTS } from "@/data/products";
+import { and, desc, eq, ne } from "drizzle-orm";
+import { db } from "@/db";
+import { products } from "@/db/schema";
 import ProductDetailClient from "@/components/ProductDetailClient";
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
-}
-
-export function generateStaticParams() {
-  return PRODUCTS.map((product) => ({
-    slug: product.slug,
-  }));
 }
 
 async function ProductContent({
@@ -19,15 +15,25 @@ async function ProductContent({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = PRODUCTS.find((item) => item.slug === slug);
+
+  const product = await db.query.products.findFirst({
+    where: and(eq(products.slug, slug), eq(products.visibility, "ACTIVE")),
+    with: { variants: true },
+  });
 
   if (!product) {
     notFound();
   }
 
-  const relatedProducts = PRODUCTS.filter(
-    (item) => item.id !== product.id
-  ).slice(0, 4);
+  const relatedProducts = await db.query.products.findMany({
+    where: and(
+      eq(products.visibility, "ACTIVE"),
+      ne(products.id, product.id)
+    ),
+    with: { variants: true },
+    orderBy: [desc(products.createdAt)],
+    limit: 4,
+  });
 
   return (
     <ProductDetailClient

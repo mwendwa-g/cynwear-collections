@@ -2,16 +2,18 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Product } from "@/data/products";
+import { ProductWithVariants } from "@/db/schema";
 import { useBag } from "@/context/BagContext";
 
 interface ProductCardProps {
-  product: Product;
+  product: ProductWithVariants;
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
   const { addItem } = useBag();
   const badge = product.tags[0];
+  const coverImage = product.images[0] || "/images/hero.webp";
+  const hasMultipleOptions = product.variants.length > 1;
 
   return (
     <article className="group flex flex-col">
@@ -28,7 +30,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 
         <div className="relative w-full h-full overflow-hidden">
           <Image
-            src={product.image}
+            src={coverImage}
             alt={product.name}
             fill
             sizes="(max-width: 1024px) 50vw, 25vw"
@@ -52,17 +54,26 @@ export default function ProductCard({ product }: ProductCardProps) {
 
       {/* Price in KES */}
       <p className="text-xs sm:text-sm font-semibold text-foreground mb-3.5">
-        KES {product.priceKes.toLocaleString()}
+        KES {product.basePriceKes.toLocaleString()}
       </p>
 
-      {/* Full-Width Bordered QUICK ADD Button */}
-      <button
-        type="button"
-        onClick={() => addItem(product, 1)}
-        className="mt-auto w-full border border-foreground/75 bg-transparent text-foreground text-[10px] sm:text-[11px] font-medium tracking-[0.16em] uppercase py-2.5 sm:py-3 hover:bg-foreground hover:text-background transition-colors cursor-pointer"
-      >
-        QUICK ADD
-      </button>
+      {/* CTA Button */}
+      {hasMultipleOptions ? (
+        <Link
+          href={`/products/${product.slug}`}
+          className="mt-auto w-full border border-foreground/75 bg-transparent text-foreground text-center text-[10px] sm:text-[11px] font-medium tracking-[0.16em] uppercase py-2.5 sm:py-3 hover:bg-foreground hover:text-background transition-colors"
+        >
+          SELECT OPTIONS
+        </Link>
+      ) : (
+        <button
+          type="button"
+          onClick={() => addItem(product, 1)}
+          className="mt-auto w-full border border-foreground/75 bg-transparent text-foreground text-[10px] sm:text-[11px] font-medium tracking-[0.16em] uppercase py-2.5 sm:py-3 hover:bg-foreground hover:text-background transition-colors cursor-pointer"
+        >
+          QUICK ADD
+        </button>
+      )}
     </article>
   );
 }

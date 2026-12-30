@@ -34,7 +34,7 @@ export default function Footer() {
         {/* Top Main Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 sm:pb-16 border-b border-background/10">
           {/* Brand Column */}
-          <div className="lg:col-span-4 space-y-4">
+          <div className="lg:col-span-6 space-y-4">
             <Link
               href="/"
               className="inline-block font-serif text-xl sm:text-2xl font-medium tracking-[0.22em] text-background uppercase"
@@ -90,7 +90,7 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* NEWSLETTER Column */}
+          {/* NEWSLETTER Column 
           <div className="lg:col-span-4">
             <h3 className="text-[11px] font-semibold tracking-[0.18em] text-camel uppercase mb-5">
               NEWSLETTER
@@ -116,8 +116,8 @@ export default function Footer() {
                 {subscribed ? "SUBSCRIBED" : "SUBSCRIBE"}
               </button>
             </form>
-          </div>
-        </div>
+          </div>*/}
+        </div> 
 
         {/* Bottom Legal & Social Row */}
         <div className="pt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-[10px] tracking-[0.16em] text-background/45 uppercase">
