@@ -170,7 +170,14 @@ export function BagProvider({ children }: { children: ReactNode }) {
         throw new Error(data.error || "Could not verify order details.");
       }
 
-      window.open(data.url, "_blank");
+      if (typeof window.open === "function") {
+        const popup = window.open(data.url, "_blank", "noopener,noreferrer");
+        if (!popup) {
+          window.location.assign(data.url);
+        }
+      } else {
+        window.location.assign(data.url);
+      }
     } catch (err) {
       const msg =
         err instanceof Error ? err.message : "Failed to prepare WhatsApp order";
